@@ -408,6 +408,28 @@ class TestSpadesGame:
         assert team2_points == 161
         assert team2_bags == 1
 
+    def test_nil_bid_mixed_failed_nil(self):
+        # Nil fails but team makes regular bid with nil tricks
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+
+        players[0].bid = 0
+        players[2].bid = 5
+        players[0].tricks_won = 2
+        players[2].tricks_won = 4
+
+        players[1].bid = 6
+        players[3].bid = 0
+        players[1].tricks_won = 6
+        players[3].tricks_won = 1
+
+        team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
+
+        assert team1_points == -49
+        assert team1_bags == 1
+        assert team2_points == -39
+        assert team2_bags == 1
+
     def test_spades_broken_when_discarded(self):
         # Spades break when played as discard
         players = [HumanPlayer(f"Player{i}", i) for i in range(4)]

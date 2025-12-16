@@ -179,7 +179,7 @@ class GameUI:
             Formatted status text.
         """
         text = Text()
-        positions = ["North (P0)", "East (P1)", "South (P2)", "West (P3)"]
+        positions = ["North (P1)", "East (P2)", "South (P3)", "West (P4)"]
         team_colors = ["cyan", "magenta", "cyan", "magenta"]
 
         for i, player in enumerate(self.game.players):

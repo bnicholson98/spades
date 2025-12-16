@@ -16,9 +16,6 @@ class Deck:
     def reset(self) -> None:
         """
         Reset the deck to contain all 52 cards.
-
-        Returns:
-            None
         """
         self.cards = []
         for suit in Suit:
@@ -28,9 +25,6 @@ class Deck:
     def shuffle(self) -> None:
         """
         Shuffle the deck randomly.
-
-        Returns:
-            None
         """
         random.shuffle(self.cards)
 

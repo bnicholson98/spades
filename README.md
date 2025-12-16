@@ -48,8 +48,8 @@ python main.py
 ### Game Rules
 
 #### Teams
-- **Team 1**: North (Player 0) and South (Player 2)
-- **Team 2**: East (Player 1) and West (Player 3)
+- **Team 1**: North (Player 1) and South (Player 3)
+- **Team 2**: East (Player 2) and West (Player 4)
 
 #### Bidding Phase
 Each player bids how many tricks they expect to win (0-13). Teams must meet or exceed their combined bid.
@@ -64,6 +64,7 @@ Each player bids how many tricks they expect to win (0-13). Teams must meet or e
 #### Scoring
 - **Made Bid**: 10 points per bid trick + 1 point per overtrick (bag)
 - **Failed Bid**: -10 points per bid trick
+- **Nil Bid (0)**: +100 points if successful (win 0 tricks), -100 if failed
 - **Bag Penalty**: Every 10 bags = -100 points (bags reset to 0)
 
 #### Winning
@@ -116,8 +117,10 @@ pytest -v
 ├── deck.py              # Deck management
 ├── player.py            # Player classes (Human and Bot)
 ├── game.py              # Core game logic
+├── game_controller.py   # Game flow controller
 ├── ui.py                # Terminal UI with Rich
 ├── main.py              # Entry point
+├── demo.py              # Demo with all bots
 ├── test_card.py         # Card unit tests
 ├── test_deck.py         # Deck unit tests
 ├── test_player.py       # Player unit tests

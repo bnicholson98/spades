@@ -44,8 +44,6 @@ class GameUI:
         """
         Clear the console screen.
 
-        Returns:
-            None
         """
         self.console.clear()
 
@@ -53,8 +51,6 @@ class GameUI:
         """
         Display game title screen.
 
-        Returns:
-            None
         """
         self.clear_screen()
         title = Text()
@@ -84,8 +80,6 @@ class GameUI:
             human_player: The human player to show detailed hand for.
             show_trick: Whether to show the current trick.
 
-        Returns:
-            None
         """
         self.clear_screen()
 
@@ -106,7 +100,6 @@ class GameUI:
         """
         Create header with scores.
 
-        Returns:
             Panel containing header information.
         """
         team_info = self.game.get_team_info()
@@ -137,7 +130,6 @@ class GameUI:
             human_player: Human player to show hand for.
             show_trick: Whether to show trick.
 
-        Returns:
             Panel with main view.
         """
         content = Text()
@@ -158,7 +150,6 @@ class GameUI:
         """
         Create footer with instructions.
 
-        Returns:
             Panel containing footer.
         """
         footer_text = Text("Press Ctrl+C to quit", style="dim italic")
@@ -168,7 +159,6 @@ class GameUI:
         """
         Format the current trick for display.
 
-        Returns:
             Formatted trick text.
         """
         text = Text("Current Trick:\n", style="bold yellow")
@@ -186,7 +176,6 @@ class GameUI:
         """
         Format player status information.
 
-        Returns:
             Formatted status text.
         """
         text = Text()
@@ -212,7 +201,6 @@ class GameUI:
         Args:
             player: Player whose hand to format.
 
-        Returns:
             Formatted hand text.
         """
         text = Text(f"\n{player.name}'s Hand:\n", style="bold white")
@@ -240,7 +228,6 @@ class GameUI:
         Args:
             card: Card to format.
 
-        Returns:
             Formatted card text.
         """
         text = Text()
@@ -256,7 +243,6 @@ class GameUI:
             player: Player making the bid.
             current_bids: Current bids from other players.
 
-        Returns:
             Bid amount (0-13).
         """
         self.console.print(f"\n[bold yellow]{player.name}, make your bid (0-13):[/bold yellow]")
@@ -278,7 +264,6 @@ class GameUI:
             player: Player selecting card.
             valid_cards: Valid cards to choose from.
 
-        Returns:
             Selected card.
         """
         self.console.print(f"\n[bold yellow]{player.name}, choose a card to play:[/bold yellow]\n")
@@ -310,8 +295,6 @@ class GameUI:
         Args:
             winner: Player who won the trick.
 
-        Returns:
-            None
         """
         self.console.print(f"\n[bold green]🏆 {winner.name} wins the trick![/bold green]\n")
         time.sleep(1.5)
@@ -320,8 +303,6 @@ class GameUI:
         """
         Display results at end of round.
 
-        Returns:
-            None
         """
         self.clear_screen()
 
@@ -375,8 +356,6 @@ class GameUI:
         Args:
             winner_team: Winning team number (1 or 2).
 
-        Returns:
-            None
         """
         self.clear_screen()
 
@@ -411,8 +390,6 @@ class GameUI:
             message: Message to display.
             style: Rich style string.
 
-        Returns:
-            None
         """
         self.console.print(f"\n[{style}]{message}[/{style}]\n")
 
@@ -423,7 +400,5 @@ class GameUI:
         Args:
             seconds: Time to pause.
 
-        Returns:
-            None
         """
         time.sleep(seconds)

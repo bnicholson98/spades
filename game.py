@@ -44,9 +44,6 @@ class SpadesGame:
     def start_new_round(self) -> None:
         """
         Start a new round of Spades.
-
-        Returns:
-            None
         """
         self.round_number += 1
         self.spades_broken = False
@@ -66,9 +63,6 @@ class SpadesGame:
     def collect_bids(self) -> None:
         """
         Collect bids from all players.
-
-        Returns:
-            None
         """
         current_bids = [None, None, None, None]
 
@@ -102,7 +96,7 @@ class SpadesGame:
             if led_suit is None:
                 led_suit = card.suit
 
-            if card.suit == Suit.SPADES:
+            if card.suit == Suit.SPADES and led_suit != Suit.SPADES:
                 self.spades_broken = True
 
             self.current_trick.append((position, card))
@@ -175,14 +169,24 @@ class SpadesGame:
         team1_new_bags = 0
         team2_new_bags = 0
 
-        if team1_tricks >= team1_bid:
+        if team1_bid == 0:
+            if team1_tricks == 0:
+                team1_points = 100
+            else:
+                team1_points = -100
+        elif team1_tricks >= team1_bid:
             team1_points = team1_bid * 10
             team1_new_bags = team1_tricks - team1_bid
             team1_points += team1_new_bags
         else:
             team1_points = -team1_bid * 10
 
-        if team2_tricks >= team2_bid:
+        if team2_bid == 0:
+            if team2_tricks == 0:
+                team2_points = 100
+            else:
+                team2_points = -100
+        elif team2_tricks >= team2_bid:
             team2_points = team2_bid * 10
             team2_new_bags = team2_tricks - team2_bid
             team2_points += team2_new_bags
@@ -194,9 +198,6 @@ class SpadesGame:
     def apply_round_score(self) -> None:
         """
         Apply the round score to game totals.
-
-        Returns:
-            None
         """
         team1_points, team2_points, team1_new_bags, team2_new_bags = self.calculate_round_score()
 
@@ -256,8 +257,5 @@ class SpadesGame:
     def advance_dealer(self) -> None:
         """
         Move dealer position to next player.
-
-        Returns:
-            None
         """
         self.dealer_position = (self.dealer_position + 1) % 4

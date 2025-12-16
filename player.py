@@ -41,9 +41,6 @@ class Player(ABC):
 
         Args:
             cards: Cards to add to hand.
-
-        Returns:
-            None
         """
         self.hand.extend(cards)
         self.hand.sort()
@@ -55,9 +52,6 @@ class Player(ABC):
         Args:
             card: Card to remove.
 
-        Returns:
-            None
-
         Raises:
             ValueError: If card not in hand.
         """
@@ -68,9 +62,6 @@ class Player(ABC):
     def reset_for_round(self) -> None:
         """
         Reset player state for a new round.
-
-        Returns:
-            None
         """
         self.hand = []
         self.bid = None

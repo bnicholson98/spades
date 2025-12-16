@@ -99,14 +99,14 @@ class TestSpadesGame:
         assert game.players[winner].tricks_won == 1
 
     def test_play_trick_breaks_spades(self):
-        # Playing spade breaks spades
+        # Playing spade as discard breaks spades
         players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
         game = SpadesGame(players)
 
-        game.players[0].hand = [Card(2, Suit.SPADES)]
-        game.players[1].hand = [Card(3, Suit.HEARTS)]
-        game.players[2].hand = [Card(4, Suit.DIAMONDS)]
-        game.players[3].hand = [Card(5, Suit.CLUBS)]
+        game.players[0].hand = [Card(2, Suit.HEARTS)]
+        game.players[1].hand = [Card(3, Suit.SPADES)]
+        game.players[2].hand = [Card(4, Suit.HEARTS)]
+        game.players[3].hand = [Card(5, Suit.HEARTS)]
 
         assert game.spades_broken is False
         game.play_trick(0)
@@ -345,3 +345,72 @@ class TestSpadesGame:
         game.dealer_position = 3
         game.advance_dealer()
         assert game.dealer_position == 0
+
+    def test_nil_bid_successful(self):
+        # Successful nil bid awards 100 points
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+
+        players[0].bid = 0
+        players[2].bid = 0
+        players[0].tricks_won = 0
+        players[2].tricks_won = 0
+
+        players[1].bid = 5
+        players[3].bid = 5
+        players[1].tricks_won = 7
+        players[3].tricks_won = 6
+
+        team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
+
+        assert team1_points == 100
+        assert team1_bags == 0
+
+    def test_nil_bid_failed(self):
+        # Failed nil bid penalizes 100 points
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+
+        players[0].bid = 0
+        players[2].bid = 0
+        players[0].tricks_won = 1
+        players[2].tricks_won = 2
+
+        players[1].bid = 5
+        players[3].bid = 5
+        players[1].tricks_won = 5
+        players[3].tricks_won = 5
+
+        team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
+
+        assert team1_points == -100
+        assert team1_bags == 0
+
+    def test_spades_broken_when_discarded(self):
+        # Spades break when played as discard
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+
+        players[0].hand = [Card(2, Suit.HEARTS)]
+        players[1].hand = [Card(3, Suit.SPADES)]
+        players[2].hand = [Card(4, Suit.HEARTS)]
+        players[3].hand = [Card(5, Suit.HEARTS)]
+
+        assert game.spades_broken is False
+        game.play_trick(0)
+        assert game.spades_broken is True
+
+    def test_spades_not_broken_when_led(self):
+        # Spades don't break when led (already broken or forced)
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+        game.spades_broken = True
+
+        players[0].hand = [Card(2, Suit.SPADES)]
+        players[1].hand = [Card(3, Suit.SPADES)]
+        players[2].hand = [Card(4, Suit.SPADES)]
+        players[3].hand = [Card(5, Suit.SPADES)]
+
+        game.spades_broken = False
+        game.play_trick(0)
+        assert game.spades_broken is False

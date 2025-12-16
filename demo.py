@@ -8,9 +8,6 @@ from ui import GameUI
 def run_demo_game():
     """
     Run a quick demo game with all bots.
-
-    Returns:
-        None
     """
     players = [
         BotPlayer("Bot North", 0, Difficulty.HARD),

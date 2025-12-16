@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from typing import List, Optional, Tuple
 from enum import Enum
 import random
-from card import Card, Suit
+from src.card import Card, Suit
 
 
 class Difficulty(Enum):

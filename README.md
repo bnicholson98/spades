@@ -97,11 +97,11 @@ pytest
 
 Run specific test file:
 ```bash
-pytest test_card.py
-pytest test_deck.py
-pytest test_player.py
-pytest test_game.py
-pytest test_integration.py
+pytest tests/test_card.py
+pytest tests/test_deck.py
+pytest tests/test_player.py
+pytest tests/test_game.py
+pytest tests/test_integration.py
 ```
 
 Run with verbose output:
@@ -113,23 +113,25 @@ pytest -v
 
 ```
 .
-├── card.py              # Card and Suit classes
-├── deck.py              # Deck management
-├── player.py            # Player classes (Human and Bot)
-├── game.py              # Core game logic
-├── game_controller.py   # Game flow controller
-├── ui.py                # Terminal UI with Rich
-├── main.py              # Entry point
-├── demo.py              # Demo with all bots
-├── test_card.py         # Card unit tests
-├── test_deck.py         # Deck unit tests
-├── test_player.py       # Player unit tests
-├── test_game.py         # Game logic unit tests
-├── test_integration.py  # Integration tests
-├── requirements.txt     # Python dependencies
-├── .gitignore          # Git ignore rules
-├── Claude.md           # Development guidelines
-└── README.md           # This file
+├── src/                    # Source code
+│   ├── card.py            # Card and Suit classes
+│   ├── deck.py            # Deck management
+│   ├── player.py          # Player classes (Human and Bot)
+│   ├── game.py            # Core game logic
+│   ├── game_controller.py # Game flow controller
+│   └── ui.py              # Terminal UI with Rich
+├── tests/                  # Test files
+│   ├── test_card.py       # Card unit tests
+│   ├── test_deck.py       # Deck unit tests
+│   ├── test_player.py     # Player unit tests
+│   ├── test_game.py       # Game logic unit tests
+│   └── test_integration.py # Integration tests
+├── main.py                 # Entry point
+├── demo.py                 # Demo with all bots
+├── requirements.txt        # Python dependencies
+├── .gitignore             # Git ignore rules
+├── Claude.md              # Development guidelines
+└── README.md              # This file
 ```
 
 ## Code Style

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
-from player import BotPlayer, Difficulty
-from game import SpadesGame
-from ui import GameUI
+from src.player import BotPlayer, Difficulty
+from src.game import SpadesGame
+from src.ui import GameUI
 
 
 def run_demo_game():

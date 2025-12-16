@@ -10,9 +10,9 @@ from rich.live import Live
 from rich import box
 import time
 
-from card import Card, Suit
-from player import Player, HumanPlayer, Difficulty
-from game import SpadesGame
+from src.card import Card, Suit
+from src.player import Player, HumanPlayer, Difficulty
+from src.game import SpadesGame
 
 
 class GameUI:
@@ -253,7 +253,9 @@ class GameUI:
                 if 0 <= bid <= 13:
                     return bid
                 self.console.print("[red]Bid must be between 0 and 13[/red]")
-            except (ValueError, KeyboardInterrupt):
+            except KeyboardInterrupt:
+                raise
+            except ValueError:
                 self.console.print("[red]Invalid input. Please enter a number.[/red]")
 
     def prompt_card(self, player: Player, valid_cards: List[Card]) -> Card:
@@ -285,7 +287,9 @@ class GameUI:
                 if 1 <= choice <= len(valid_cards):
                     return valid_cards[choice - 1]
                 self.console.print(f"[red]Please enter a number between 1 and {len(valid_cards)}[/red]")
-            except (ValueError, KeyboardInterrupt):
+            except KeyboardInterrupt:
+                raise
+            except ValueError:
                 self.console.print("[red]Invalid input.[/red]")
 
     def show_trick_result(self, winner: Player) -> None:

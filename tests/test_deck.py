@@ -1,6 +1,6 @@
 import pytest
-from deck import Deck
-from card import Card, Suit
+from src.deck import Deck
+from src.card import Card, Suit
 
 
 class TestDeck:

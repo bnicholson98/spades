@@ -1,5 +1,5 @@
 import pytest
-from card import Card, Suit
+from src.card import Card, Suit
 
 
 class TestCard:

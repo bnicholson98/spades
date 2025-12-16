@@ -6,9 +6,9 @@ from rich.text import Text
 from rich.align import Align
 from rich import box
 
-from player import Player, HumanPlayer, BotPlayer, Difficulty
-from game import SpadesGame
-from ui import GameUI
+from src.player import Player, HumanPlayer, BotPlayer, Difficulty
+from src.game import SpadesGame
+from src.ui import GameUI
 
 
 class GameController:

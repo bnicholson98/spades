@@ -1,7 +1,7 @@
 import pytest
-from game import SpadesGame
-from player import BotPlayer, Difficulty
-from card import Suit
+from src.game import SpadesGame
+from src.player import BotPlayer, Difficulty
+from src.card import Suit
 
 
 class TestIntegration:

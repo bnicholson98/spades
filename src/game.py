@@ -1,7 +1,7 @@
 from typing import List, Optional, Tuple, Dict
-from card import Card, Suit
-from deck import Deck
-from player import Player
+from src.card import Card, Suit
+from src.deck import Deck
+from src.player import Player
 
 
 class SpadesGame:
@@ -158,40 +158,57 @@ class SpadesGame:
         Returns:
             Tuple of (team1_points, team2_points, team1_new_bags, team2_new_bags).
         """
-        team1_bid = self.players[0].bid + self.players[2].bid
-        team2_bid = self.players[1].bid + self.players[3].bid
-
-        team1_tricks = self.players[0].tricks_won + self.players[2].tricks_won
-        team2_tricks = self.players[1].tricks_won + self.players[3].tricks_won
-
         team1_points = 0
         team2_points = 0
         team1_new_bags = 0
         team2_new_bags = 0
 
-        if team1_bid == 0:
-            if team1_tricks == 0:
-                team1_points = 100
+        team1_nil_bids = []
+        team1_regular_bid = 0
+        for pos in [0, 2]:
+            if self.players[pos].bid == 0:
+                team1_nil_bids.append(pos)
             else:
-                team1_points = -100
-        elif team1_tricks >= team1_bid:
-            team1_points = team1_bid * 10
-            team1_new_bags = team1_tricks - team1_bid
-            team1_points += team1_new_bags
-        else:
-            team1_points = -team1_bid * 10
+                team1_regular_bid += self.players[pos].bid
 
-        if team2_bid == 0:
-            if team2_tricks == 0:
-                team2_points = 100
+        team2_nil_bids = []
+        team2_regular_bid = 0
+        for pos in [1, 3]:
+            if self.players[pos].bid == 0:
+                team2_nil_bids.append(pos)
             else:
-                team2_points = -100
-        elif team2_tricks >= team2_bid:
-            team2_points = team2_bid * 10
-            team2_new_bags = team2_tricks - team2_bid
-            team2_points += team2_new_bags
-        else:
-            team2_points = -team2_bid * 10
+                team2_regular_bid += self.players[pos].bid
+
+        for pos in team1_nil_bids:
+            if self.players[pos].tricks_won == 0:
+                team1_points += 100
+            else:
+                team1_points -= 100
+
+        for pos in team2_nil_bids:
+            if self.players[pos].tricks_won == 0:
+                team2_points += 100
+            else:
+                team2_points -= 100
+
+        team1_regular_tricks = sum(self.players[pos].tricks_won for pos in [0, 2] if pos not in team1_nil_bids)
+        team2_regular_tricks = sum(self.players[pos].tricks_won for pos in [1, 3] if pos not in team2_nil_bids)
+
+        if team1_regular_bid > 0:
+            if team1_regular_tricks >= team1_regular_bid:
+                team1_points += team1_regular_bid * 10
+                team1_new_bags = team1_regular_tricks - team1_regular_bid
+                team1_points += team1_new_bags
+            else:
+                team1_points -= team1_regular_bid * 10
+
+        if team2_regular_bid > 0:
+            if team2_regular_tricks >= team2_regular_bid:
+                team2_points += team2_regular_bid * 10
+                team2_new_bags = team2_regular_tricks - team2_regular_bid
+                team2_points += team2_new_bags
+            else:
+                team2_points -= team2_regular_bid * 10
 
         return team1_points, team2_points, team1_new_bags, team2_new_bags
 

@@ -1,7 +1,7 @@
 import pytest
-from game import SpadesGame
-from player import HumanPlayer, BotPlayer, Difficulty
-from card import Card, Suit
+from src.game import SpadesGame
+from src.player import HumanPlayer, BotPlayer, Difficulty
+from src.card import Card, Suit
 
 
 class TestSpadesGame:
@@ -347,7 +347,7 @@ class TestSpadesGame:
         assert game.dealer_position == 0
 
     def test_nil_bid_successful(self):
-        # Successful nil bid awards 100 points
+        # Successful nil bid awards 100 points per player
         players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
         game = SpadesGame(players)
 
@@ -363,11 +363,11 @@ class TestSpadesGame:
 
         team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
 
-        assert team1_points == 100
+        assert team1_points == 200
         assert team1_bags == 0
 
     def test_nil_bid_failed(self):
-        # Failed nil bid penalizes 100 points
+        # Failed nil bid penalizes 100 points per player
         players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
         game = SpadesGame(players)
 
@@ -383,8 +383,30 @@ class TestSpadesGame:
 
         team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
 
-        assert team1_points == -100
+        assert team1_points == -200
         assert team1_bags == 0
+
+    def test_nil_bid_mixed_successful(self):
+        # One nil bid and one regular bid both successful
+        players = [HumanPlayer(f"Player{i}", i) for i in range(4)]
+        game = SpadesGame(players)
+
+        players[0].bid = 0
+        players[2].bid = 5
+        players[0].tricks_won = 0
+        players[2].tricks_won = 6
+
+        players[1].bid = 6
+        players[3].bid = 0
+        players[1].tricks_won = 7
+        players[3].tricks_won = 0
+
+        team1_points, team2_points, team1_bags, team2_bags = game.calculate_round_score()
+
+        assert team1_points == 151
+        assert team1_bags == 1
+        assert team2_points == 161
+        assert team2_bags == 1
 
     def test_spades_broken_when_discarded(self):
         # Spades break when played as discard

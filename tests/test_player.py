@@ -1,6 +1,6 @@
 import pytest
-from player import Player, HumanPlayer, BotPlayer, Difficulty
-from card import Card, Suit
+from src.player import Player, HumanPlayer, BotPlayer, Difficulty
+from src.card import Card, Suit
 
 
 class TestPlayer:

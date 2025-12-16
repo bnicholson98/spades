@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 from rich.console import Console
-from game_controller import GameController
+from src.game_controller import GameController
 
 
 def main():

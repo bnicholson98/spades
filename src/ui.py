@@ -113,11 +113,19 @@ class GameUI:
         header_text.append(f"{team_info[1]['score']}", style="bold white")
         header_text.append(f" ({team_info[1]['bags']} bags)", style="dim white")
 
+        if team_info[1]['bid'] > 0:
+            header_text.append(f" │ Bid: {team_info[1]['bid']}", style="yellow")
+            header_text.append(f" Tricks: {team_info[1]['tricks']}/{team_info[1]['bid']}", style="green")
+
         header_text.append(" │ ", style="dim white")
 
         header_text.append("Team 2: ", style="bold magenta")
         header_text.append(f"{team_info[2]['score']}", style="bold white")
         header_text.append(f" ({team_info[2]['bags']} bags)", style="dim white")
+
+        if team_info[2]['bid'] > 0:
+            header_text.append(f" │ Bid: {team_info[2]['bid']}", style="yellow")
+            header_text.append(f" Tricks: {team_info[2]['tricks']}/{team_info[2]['bid']}", style="green")
 
         return Panel(Align.center(header_text), box=box.ROUNDED, style="green")
 

@@ -222,3 +222,61 @@ class TestIntegration:
 
         assert team_info[1]['players'][0].position == 0
         assert team_info[1]['players'][1].position == 2
+
+
+class TestBotDifficulty:
+    """Tests to verify bot difficulty strategies."""
+
+    def test_hard_bots_beat_medium_bots(self):
+        # Hard bots should generally beat medium bots over multiple rounds
+        total_rounds = 20
+        team1_score = 0
+        team2_score = 0
+
+        players = [
+            BotPlayer("Hard1", 0, Difficulty.HARD),
+            BotPlayer("Med1", 1, Difficulty.MEDIUM),
+            BotPlayer("Hard2", 2, Difficulty.HARD),
+            BotPlayer("Med2", 3, Difficulty.MEDIUM)
+        ]
+
+        game = SpadesGame(players)
+
+        for _ in range(total_rounds):
+            game.start_new_round()
+            game.collect_bids()
+
+            lead_position = (game.dealer_position + 1) % 4
+            for _ in range(13):
+                lead_position = game.play_trick(lead_position)
+
+            game.apply_round_score()
+            game.advance_dealer()
+
+        assert game.team1_score > game.team2_score
+
+    def test_medium_bots_beat_easy_bots(self):
+        # Medium bots should generally beat easy bots over multiple rounds
+        total_rounds = 20
+
+        players = [
+            BotPlayer("Med1", 0, Difficulty.MEDIUM),
+            BotPlayer("Easy1", 1, Difficulty.EASY),
+            BotPlayer("Med2", 2, Difficulty.MEDIUM),
+            BotPlayer("Easy2", 3, Difficulty.EASY)
+        ]
+
+        game = SpadesGame(players)
+
+        for _ in range(total_rounds):
+            game.start_new_round()
+            game.collect_bids()
+
+            lead_position = (game.dealer_position + 1) % 4
+            for _ in range(13):
+                lead_position = game.play_trick(lead_position)
+
+            game.apply_round_score()
+            game.advance_dealer()
+
+        assert game.team1_score > game.team2_score

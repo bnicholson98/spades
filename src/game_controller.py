@@ -1,4 +1,5 @@
 from typing import List
+import random
 from rich.console import Console
 from rich.prompt import Prompt, IntPrompt
 from rich.panel import Panel
@@ -9,6 +10,14 @@ from rich import box
 from src.player import Player, HumanPlayer, BotPlayer, Difficulty
 from src.game import SpadesGame
 from src.ui import GameUI
+
+
+BOT_NAMES = [
+    "Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Hank",
+    "Ivy", "Jack", "Kate", "Leo", "Maya", "Noah", "Olivia", "Paul",
+    "Quinn", "Ruby", "Sam", "Tina", "Uma", "Victor", "Wendy", "Xander",
+    "Yara", "Zoe"
+]
 
 
 class GameController:
@@ -47,30 +56,54 @@ class GameController:
 
         players: List[Player] = []
         positions = ["North (Team 1)", "East (Team 2)", "South (Team 1)", "West (Team 2)"]
+        used_bot_names = set()
 
         for i in range(4):
             self.console.print(f"\n[bold yellow]Player {i + 1} - {positions[i]}[/bold yellow]")
 
             try:
-                player_type = Prompt.ask(
-                    "Type",
-                    choices=["human", "bot"],
-                    default="bot",
-                    console=self.console
-                )
-
-                name = Prompt.ask("Name", default=f"Player {i + 1}", console=self.console)
-
-                if player_type == "human":
+                if i == 0:
+                    name = Prompt.ask("Your name", default="Player 1", console=self.console)
                     players.append(HumanPlayer(name, i))
+                    self.console.print(f"[green]✓ {name} (Human)[/green]")
                 else:
-                    difficulty = Prompt.ask(
-                        "Difficulty",
-                        choices=["easy", "medium", "hard"],
-                        default="medium",
+                    player_type = Prompt.ask(
+                        "Type [h=human, b=bot]",
+                        choices=["h", "human", "b", "bot"],
+                        default="b",
                         console=self.console
                     )
-                    players.append(BotPlayer(name, i, Difficulty(difficulty)))
+
+                    if player_type in ["h", "human"]:
+                        name = Prompt.ask("Name", default=f"Player {i + 1}", console=self.console)
+                        players.append(HumanPlayer(name, i))
+                        self.console.print(f"[green]✓ {name} (Human)[/green]")
+                    else:
+                        difficulty_input = Prompt.ask(
+                            "Difficulty [e=easy, m=medium, h=hard]",
+                            choices=["e", "easy", "m", "medium", "h", "hard"],
+                            default="m",
+                            console=self.console
+                        )
+
+                        difficulty_map = {
+                            "e": "easy",
+                            "easy": "easy",
+                            "m": "medium",
+                            "medium": "medium",
+                            "h": "hard",
+                            "hard": "hard"
+                        }
+                        difficulty_str = difficulty_map[difficulty_input]
+
+                        available_names = [n for n in BOT_NAMES if n not in used_bot_names]
+                        if not available_names:
+                            available_names = [f"Bot{i + 1}"]
+                        bot_name = random.choice(available_names)
+                        used_bot_names.add(bot_name)
+
+                        players.append(BotPlayer(bot_name, i, Difficulty(difficulty_str)))
+                        self.console.print(f"[green]✓ {bot_name} (Bot - {difficulty_str.capitalize()})[/green]")
 
             except KeyboardInterrupt:
                 raise
